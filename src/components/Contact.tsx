@@ -60,7 +60,7 @@ export function Contact() {
     "w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-subtle focus:border-accent"
 
   return (
-    <Section id="contact" label="Contact" title="Hiring for a product or AI role, or building something interesting? I'd like to hear about it.">
+    <Section id="contact" label="Contact" title="Get in touch">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-5">
           <p className="leading-relaxed text-muted">
@@ -109,7 +109,7 @@ export function Contact() {
               <label htmlFor="message" className="mb-1.5 block text-sm font-medium">Message</label>
               <textarea id="message" required rows={5} value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className={`${inputClass} resize-none`} placeholder="A few lines about the role or project" />
+                className={`${inputClass} resize-none`} placeholder="Your message" />
             </div>
           </div>
 

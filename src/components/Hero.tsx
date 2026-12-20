@@ -4,13 +4,11 @@ export function Hero() {
   return (
     <section id="top" className="px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
       <div className="mx-auto max-w-5xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-          <span className="text-ink">{profile.name}</span> · {profile.role}
-        </p>
-        <h1 className="mt-5 max-w-3xl font-display text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem]">
-          {profile.headline}
+        <p className="text-sm text-subtle">{profile.location}</p>
+        <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight sm:text-6xl">
+          {profile.name}
         </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">{profile.summary}</p>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{profile.summary}</p>
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <a
@@ -34,10 +32,6 @@ export function Hero() {
             GitHub ↗
           </a>
         </div>
-
-        <p className="mt-8 text-sm text-subtle">
-          {profile.education.degree} · {profile.education.school} · {profile.location}
-        </p>
 
         <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-4">
           {stats.map((stat) => (
