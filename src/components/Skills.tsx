@@ -1,31 +1,17 @@
-import { skills } from "../data/profile"
+import { achievements, leadership, skills } from "../data/profile"
+import { Section } from "./Section"
 
 export function Skills() {
   return (
-    <section id="skills" className="border-t border-surface-border px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="font-display text-3xl font-bold sm:text-4xl">
-          Skills<span className="text-accent">.</span>
-        </h2>
-        <p className="mt-3 max-w-xl text-text-secondary">
-          What I reach for day to day.
-        </p>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <>
+      <Section id="skills" label="Skills">
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {skills.map((group) => (
-            <div
-              key={group.category}
-              className="rounded-xl border border-surface-border bg-surface-raised p-6"
-            >
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
-                {group.category}
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
+            <div key={group.category}>
+              <h3 className="border-b border-line pb-2 font-semibold">{group.category}</h3>
+              <ul className="mt-3 space-y-1.5">
                 {group.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="rounded-full border border-surface-border px-3 py-1 text-xs text-text-secondary transition-colors hover:border-accent/40 hover:text-text-primary"
-                  >
+                  <li key={skill} className="text-sm text-muted">
                     {skill}
                   </li>
                 ))}
@@ -33,7 +19,34 @@ export function Skills() {
             </div>
           ))}
         </div>
-      </div>
-    </section>
+      </Section>
+
+      <Section id="leadership" label="Leadership & recognition">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <h3 className="border-b border-line pb-2 font-semibold">Leadership</h3>
+            <ul className="mt-4 space-y-4">
+              {leadership.map((item) => (
+                <li key={item.title}>
+                  <p className="text-sm font-medium">{item.title}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-muted">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="border-b border-line pb-2 font-semibold">Achievements</h3>
+            <ul className="mt-4 space-y-3">
+              {achievements.map((item) => (
+                <li key={item} className="relative pl-4 text-sm leading-relaxed text-muted">
+                  <span className="absolute top-[0.6em] left-0 h-1 w-1 rounded-full bg-subtle" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+    </>
   )
 }

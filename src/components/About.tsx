@@ -1,57 +1,47 @@
-import { profile } from "../data/profile"
+import { principles, profile } from "../data/profile"
 
 export function About() {
   return (
-    <section id="about" className="border-t border-surface-border px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="font-display text-3xl font-bold sm:text-4xl">
-          About<span className="text-accent">.</span>
-        </h2>
-
-        <div className="mt-12 grid gap-10 md:grid-cols-2">
-          <div>
-            <p className="leading-relaxed text-text-secondary">
-              Final-year student in Math & Computing at{" "}
-              <span className="text-text-primary">{profile.education.school}</span>{" "}
-              (CGPA {profile.education.cgpa}). Most of my time goes into AI engineering —
-              RAG, agents, getting models to behave in production.
+    <section id="about" className="border-t border-line px-6 py-20 sm:py-24">
+      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[180px_1fr] md:gap-12">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">About</p>
+        <div>
+          <h2 className="max-w-2xl font-display text-2xl leading-snug font-semibold sm:text-3xl">
+            Somewhere between the user's problem and the model's output.
+          </h2>
+          <div className="mt-6 max-w-2xl space-y-4 leading-relaxed text-muted">
+            <p>
+              My background is mathematics and computing, and most of my work so far has been turning
+              repetitive, manual workflows into AI products: a benchmarking agent and a deck-search
+              assistant for consulting teams, form auto-fill from uploaded documents, and invoice
+              matching for finance users.
             </p>
-            <p className="mt-4 leading-relaxed text-text-secondary">
-              When I'm not coding: chess, table tennis, travelling, or sketching badly.
-              Led the Web Dev Club at college for a couple of years.
+            <p>
+              I like working close to both sides — understanding what users actually do day to day and
+              what's worth building, and being technical enough to build it with engineering teams,
+              measure it, and make it reliable.
             </p>
           </div>
 
-          <div className="space-y-6">
-            <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
-              <p className="text-xs font-medium uppercase tracking-wider text-accent">Education</p>
-              <p className="mt-2 font-semibold">{profile.education.degree}</p>
-              <p className="text-sm text-text-secondary">{profile.education.school}</p>
-              <p className="mt-1 text-sm text-text-secondary">{profile.education.years}</p>
-            </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-3">
+            {principles.map((p, i) => (
+              <div key={p.title}>
+                <p className="font-display text-sm font-semibold text-subtle">0{i + 1}</p>
+                <h3 className="mt-1 font-semibold">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+              </div>
+            ))}
+          </div>
 
-            <div className="rounded-xl border border-surface-border bg-surface-raised p-6">
-              <p className="text-xs font-medium uppercase tracking-wider text-accent">Highlights</p>
-              <ul className="mt-3 space-y-2">
-                {profile.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-text-secondary">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+          <div className="mt-12 flex flex-col justify-between gap-2 rounded-lg border border-line bg-card p-6 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-semibold">{profile.education.school}</p>
+              <p className="mt-0.5 text-sm text-muted">
+                {profile.education.degree} · CGPA {profile.education.cgpa}
+              </p>
+              <p className="mt-0.5 text-sm text-subtle">{profile.education.school12}</p>
             </div>
-
-            <div className="flex flex-wrap gap-2">
-              {profile.interests.map((interest) => (
-                <span
-                  key={interest}
-                  className="rounded-full border border-surface-border px-3 py-1 text-xs text-text-secondary"
-                >
-                  {interest}
-                </span>
-              ))}
-            </div>
+            <p className="shrink-0 text-sm text-subtle">{profile.education.years}</p>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react"
 import { profile } from "../data/profile"
+import { Section } from "./Section"
 
 type FormStatus = "idle" | "sending" | "sent" | "error"
 
@@ -55,125 +56,74 @@ export function Contact() {
     }
   }
 
-  return (
-    <section id="contact" className="border-t border-surface-border px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="font-display text-3xl font-bold sm:text-4xl">
-          Contact<span className="text-accent">.</span>
-        </h2>
-        <p className="mt-3 max-w-xl text-text-secondary">
-          Drop a note here — it lands in my inbox.
-        </p>
+  const inputClass =
+    "w-full rounded-md border border-line bg-paper px-3.5 py-2.5 text-sm outline-none transition-colors placeholder:text-subtle focus:border-accent"
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-xl border border-surface-border bg-surface-raised p-6 sm:p-8 lg:order-2"
-          >
-            <div className="space-y-5">
+  return (
+    <Section id="contact" label="Contact" title="Hiring for a product or AI role, or building something interesting? I'd like to hear about it.">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <div className="space-y-5">
+          <p className="leading-relaxed text-muted">
+            Email is the fastest way to reach me. You can also use the form — it lands straight in my inbox.
+          </p>
+          <dl className="divide-y divide-line rounded-lg border border-line bg-card">
+            <div className="p-4">
+              <dt className="text-xs uppercase tracking-wider text-subtle">Email</dt>
+              <dd className="mt-0.5">
+                <a href={`mailto:${profile.email}`} className="font-medium hover:text-accent">{profile.email}</a>
+              </dd>
+            </div>
+            <div className="p-4">
+              <dt className="text-xs uppercase tracking-wider text-subtle">Phone</dt>
+              <dd className="mt-0.5">
+                <a href={`tel:${profile.phone.replace(/-/g, "")}`} className="font-medium hover:text-accent">{profile.phone}</a>
+              </dd>
+            </div>
+            <div className="p-4">
+              <dt className="text-xs uppercase tracking-wider text-subtle">Elsewhere</dt>
+              <dd className="mt-0.5 flex gap-4">
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-accent">LinkedIn ↗</a>
+                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-accent">GitHub ↗</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form onSubmit={handleSubmit} className="rounded-lg border border-line bg-card p-6 sm:p-7">
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="mb-1.5 block text-sm text-text-secondary">
-                  Name
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  value={form.name}
+                <label htmlFor="name" className="mb-1.5 block text-sm font-medium">Name</label>
+                <input id="name" type="text" required value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-lg border border-surface-border bg-surface px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-                  placeholder="Your name"
-                />
+                  className={inputClass} placeholder="Your name" />
               </div>
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm text-text-secondary">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  value={form.email}
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium">Email</label>
+                <input id="email" type="email" required value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full rounded-lg border border-surface-border bg-surface px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="mb-1.5 block text-sm text-text-secondary">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  required
-                  rows={5}
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full resize-none rounded-lg border border-surface-border bg-surface px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-                  placeholder="Tell me about your project or opportunity..."
-                />
+                  className={inputClass} placeholder="you@email.com" />
               </div>
             </div>
-
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="mt-6 w-full rounded-full bg-accent py-3 text-sm font-semibold text-surface transition-opacity hover:opacity-90 disabled:opacity-50"
-            >
-              {status === "sending" ? "Sending..." : "Send message"}
-            </button>
-
-            {status === "sent" && (
-              <p className="mt-3 text-center text-sm text-accent">
-                Message sent! I'll get back to you soon.
-              </p>
-            )}
-
-            {status === "error" && (
-              <p className="mt-3 text-center text-sm text-red-400">{errorMessage}</p>
-            )}
-          </form>
-
-          <div className="flex flex-col justify-center gap-6 lg:order-1">
-            <p className="text-sm leading-relaxed text-text-secondary">
-              Prefer reaching out directly? Email works best.
-            </p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="group flex items-center gap-4 rounded-xl border border-surface-border bg-surface-raised p-5 transition-colors hover:border-accent/30"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                ✉
-              </span>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-text-secondary">Email</p>
-                <p className="font-medium group-hover:text-accent">{profile.email}</p>
-              </div>
-            </a>
-            <a
-              href={`tel:${profile.phone.replace(/-/g, "")}`}
-              className="group flex items-center gap-4 rounded-xl border border-surface-border bg-surface-raised p-5 transition-colors hover:border-accent/30"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                ☎
-              </span>
-              <div>
-                <p className="text-xs uppercase tracking-wider text-text-secondary">Phone</p>
-                <p className="font-medium group-hover:text-accent">{profile.phone}</p>
-              </div>
-            </a>
-            <p className="text-sm text-text-secondary">
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                LinkedIn
-              </a>
-              {" · "}
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-                GitHub
-              </a>
-            </p>
+            <div>
+              <label htmlFor="message" className="mb-1.5 block text-sm font-medium">Message</label>
+              <textarea id="message" required rows={5} value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className={`${inputClass} resize-none`} placeholder="A few lines about the role or project" />
+            </div>
           </div>
-        </div>
+
+          <button type="submit" disabled={status === "sending"}
+            className="mt-5 w-full rounded-md bg-accent py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50">
+            {status === "sending" ? "Sending…" : "Send message"}
+          </button>
+
+          {status === "sent" && (
+            <p className="mt-3 text-center text-sm text-accent">Thanks — your message is on its way. I'll reply soon.</p>
+          )}
+          {status === "error" && <p className="mt-3 text-center text-sm text-red-600">{errorMessage}</p>}
+        </form>
       </div>
-    </section>
+    </Section>
   )
 }

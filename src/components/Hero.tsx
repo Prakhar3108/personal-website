@@ -1,46 +1,53 @@
-import { profile } from "../data/profile"
+import { profile, stats } from "../data/profile"
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center px-6 pt-20">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 right-0 h-[500px] w-[500px] rounded-full bg-accent/5 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-accent/3 blur-3xl" />
-      </div>
-
-      <div className="relative mx-auto max-w-5xl">
-        <p className="mb-4 text-sm font-medium text-accent">
-          B.Tech @ DTU · Delhi
+    <section id="top" className="px-6 pt-36 pb-20 sm:pt-44 sm:pb-24">
+      <div className="mx-auto max-w-5xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+          <span className="text-ink">{profile.name}</span> · {profile.role}
         </p>
-        <h1 className="font-display overflow-visible text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
-          <span className="block leading-none">{profile.name.split(" ")[0]}</span>
-          <span className="hero-name-last text-text-secondary">{profile.name.split(" ")[1]}</span>
+        <h1 className="mt-5 max-w-3xl font-display text-4xl leading-[1.12] font-semibold tracking-tight sm:text-5xl lg:text-[3.5rem]">
+          {profile.headline}
         </h1>
-        <p className="mt-8 max-w-xl text-xl text-text-secondary">{profile.title}</p>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-secondary/80">
-          {profile.tagline}
-        </p>
+        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted">{profile.summary}</p>
 
-        <div className="mt-10 flex flex-wrap gap-4">
+        <div className="mt-9 flex flex-wrap items-center gap-3">
           <a
-            href="#contact"
-            className="rounded-full bg-accent px-7 py-3 text-sm font-semibold text-surface transition-opacity hover:opacity-90"
+            href="#experience"
+            className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
           >
-            Reach out
+            See my work
           </a>
           <a
-            href="#projects"
-            className="rounded-full border border-surface-border px-7 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-accent/50 hover:text-accent"
+            href={profile.resumeUrl}
+            download
+            className="rounded-md border border-line bg-card px-5 py-2.5 text-sm font-medium transition-colors hover:border-ink/30"
           >
-            View projects
+            Download CV
           </a>
-          <a
-            href="#resume"
-            className="rounded-full border border-surface-border px-7 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            Resume
+          <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="px-2 py-2.5 text-sm text-muted hover:text-ink">
+            LinkedIn ↗
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="px-2 py-2.5 text-sm text-muted hover:text-ink">
+            GitHub ↗
           </a>
         </div>
+
+        <p className="mt-8 text-sm text-subtle">
+          {profile.education.degree} · {profile.education.school} · {profile.location}
+        </p>
+
+        <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.value} className="bg-card p-5 sm:p-6">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-display text-3xl font-semibold tracking-tight">{stat.value}</dd>
+              <dd className="mt-2 text-sm leading-snug text-muted">{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

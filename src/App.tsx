@@ -1,10 +1,10 @@
 import { Navbar } from "./components/Navbar"
 import { Hero } from "./components/Hero"
-import { Resume } from "./components/Resume"
 import { About } from "./components/About"
 import { Experience } from "./components/Experience"
 import { Projects } from "./components/Projects"
 import { Skills } from "./components/Skills"
+import { Resume } from "./components/Resume"
 import { Contact } from "./components/Contact"
 import { Footer } from "./components/Footer"
 
@@ -14,11 +14,11 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <Resume />
         <About />
         <Experience />
         <Projects />
         <Skills />
+        <Resume />
         <Contact />
       </main>
       <Footer />

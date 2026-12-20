@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react"
+import { profile } from "../data/profile"
 
 const links = [
-  { href: "#resume", label: "Resume" },
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
+  { href: "#resume", label: "Resume" },
   { href: "#contact", label: "Contact" },
 ]
 
@@ -14,31 +15,27 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-surface-border bg-surface/80 backdrop-blur-lg"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 ${
+        scrolled || menuOpen ? "border-b border-line bg-paper/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" className="font-display text-lg font-bold tracking-tight text-text-primary">
-          PG<span className="text-accent">.</span>
+        <a href="#top" className="font-display text-lg font-semibold tracking-tight">
+          {profile.name}
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm text-text-secondary transition-colors hover:text-accent"
-              >
+              <a href={link.href} className="text-sm text-muted transition-colors hover:text-ink">
                 {link.label}
               </a>
             </li>
@@ -46,44 +43,41 @@ export function Navbar() {
         </ul>
 
         <a
-          href="#contact"
-          className="hidden rounded-full bg-accent px-5 py-2 text-sm font-medium text-surface transition-opacity hover:opacity-90 md:inline-block"
+          href={profile.resumeUrl}
+          download
+          className="hidden rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-85 md:inline-block"
         >
-          Get in touch
+          Download CV
         </a>
 
         <button
           type="button"
-          className="flex flex-col gap-1.5 md:hidden"
+          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          <span
-            className={`block h-0.5 w-6 bg-text-primary transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`}
-          />
-          <span
-            className={`block h-0.5 w-6 bg-text-primary transition-opacity ${menuOpen ? "opacity-0" : ""}`}
-          />
-          <span
-            className={`block h-0.5 w-6 bg-text-primary transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`}
-          />
+          <span className={`block h-0.5 w-5 bg-ink transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`block h-0.5 w-5 bg-ink transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
+          <span className={`block h-0.5 w-5 bg-ink transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-surface-border bg-surface-raised px-6 py-4 md:hidden">
+        <div className="border-t border-line px-6 py-4 md:hidden">
           <ul className="flex flex-col gap-4">
             {links.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="text-text-secondary hover:text-accent"
-                  onClick={() => setMenuOpen(false)}
-                >
+                <a href={link.href} className="text-muted hover:text-ink" onClick={() => setMenuOpen(false)}>
                   {link.label}
                 </a>
               </li>
             ))}
+            <li>
+              <a href={profile.resumeUrl} download className="font-medium text-accent">
+                Download CV
+              </a>
+            </li>
           </ul>
         </div>
       )}

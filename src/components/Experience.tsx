@@ -1,44 +1,36 @@
 import { experience } from "../data/profile"
+import { Section, Tag } from "./Section"
 
 export function Experience() {
   return (
-    <section id="experience" className="border-t border-surface-border px-6 py-24">
-      <div className="mx-auto max-w-5xl">
-        <h2 className="font-display text-3xl font-bold sm:text-4xl">
-          Experience<span className="text-accent">.</span>
-        </h2>
-        <p className="mt-3 max-w-xl text-text-secondary">
-          Internships at Bain, IOCL, and PowerGrid.
-        </p>
-
-        <div className="mt-12 space-y-8">
-          {experience.map((job) => (
-            <article
-              key={`${job.company}-${job.period}`}
-              className="rounded-xl border border-surface-border bg-surface-raised p-6 transition-colors hover:border-accent/30 sm:p-8"
-            >
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                <div>
-                  <h3 className="text-lg font-semibold">{job.role}</h3>
-                  <p className="text-accent">{job.company}</p>
-                </div>
-                <time className="shrink-0 text-sm text-text-secondary">{job.period}</time>
-              </div>
-              <ul className="mt-5 space-y-2">
+    <Section id="experience" label="Experience" title="Shipping AI into real workflows — at a consulting firm, an enterprise, and a product team.">
+      <ol className="space-y-12">
+        {experience.map((job) => (
+          <li key={job.company} className="grid gap-2 sm:grid-cols-[150px_1fr] sm:gap-8">
+            <p className="pt-1 text-sm text-subtle">{job.period}</p>
+            <article>
+              <h3 className="text-lg font-semibold">
+                {job.company}
+                <span className="font-normal text-muted"> · {job.role}</span>
+              </h3>
+              <p className="mt-1 text-sm text-subtle">{job.context}</p>
+              <ul className="mt-4 space-y-2.5">
                 {job.bullets.map((bullet) => (
-                  <li
-                    key={bullet.slice(0, 40)}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-text-secondary"
-                  >
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-text-secondary" />
+                  <li key={bullet.slice(0, 48)} className="relative pl-4 text-[0.95rem] leading-relaxed text-muted">
+                    <span className="absolute top-[0.7em] left-0 h-1 w-1 rounded-full bg-subtle" />
                     {bullet}
                   </li>
                 ))}
               </ul>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {job.tags.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </div>
             </article>
-          ))}
-        </div>
-      </div>
-    </section>
+          </li>
+        ))}
+      </ol>
+    </Section>
   )
 }
