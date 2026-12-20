@@ -76,7 +76,7 @@ export const projects: Project[] = [
     name: "InvoiceFlow",
     kind: "Invoice automation",
     summary:
-      "Automates a manual finance workflow end to end — invoice data extraction, purchase-order matching and exception handling — with 95%+ accuracy. Decisions stay in plain rules with a verification step, so results are consistent and easy to audit.",
+      "Automates a manual finance workflow end to end, from invoice data extraction to purchase-order matching and exception handling, with 95%+ accuracy. Decisions stay in plain rules with a verification step, so results are consistent and easy to audit.",
     tags: ["Python", "LLMs", "Workflow automation"],
     links: [
       { label: "Live app", href: "https://invoiceflow-case-study.onrender.com/" },
@@ -147,15 +147,15 @@ export const skills: SkillGroup[] = [
 
 export const leadership = [
   {
-    title: "Engifest — Publicity",
+    title: "Engifest · Publicity",
     body: "Planned and ran promotional campaigns that contributed to a footfall of 1.5 lakh at DTU's annual festival.",
   },
   {
-    title: "Cosmology Club — Media Head",
+    title: "Cosmology Club · Media Head",
     body: "Led a team of 12 across content, design and web for the club's events and media.",
   },
   {
-    title: "Chess Club — Captain",
+    title: "Chess Club · Captain",
     body: "Led the university team in inter-college tournaments and team selections; 1900-rated player.",
   },
 ]

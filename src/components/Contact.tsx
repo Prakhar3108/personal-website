@@ -64,7 +64,7 @@ export function Contact() {
       <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
         <div className="space-y-5">
           <p className="leading-relaxed text-muted">
-            Email is the fastest way to reach me. You can also use the form — it lands straight in my inbox.
+            Email is the fastest way to reach me. You can also use the form, which lands straight in my inbox.
           </p>
           <dl className="divide-y divide-line rounded-lg border border-line bg-card">
             <div className="p-4">
@@ -119,7 +119,7 @@ export function Contact() {
           </button>
 
           {status === "sent" && (
-            <p className="mt-3 text-center text-sm text-accent">Thanks — your message is on its way. I'll reply soon.</p>
+            <p className="mt-3 text-center text-sm text-accent">Thanks, your message is on its way. I'll reply soon.</p>
           )}
           {status === "error" && <p className="mt-3 text-center text-sm text-red-400">{errorMessage}</p>}
         </form>

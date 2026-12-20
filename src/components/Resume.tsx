@@ -14,7 +14,7 @@ export function Resume() {
               PDF
             </span>
             <div>
-              <p className="font-medium">Prakhar Garg — Resume</p>
+              <p className="font-medium">Prakhar Garg, Resume (PDF)</p>
               <p className="text-sm text-subtle">One page · experience, projects and skills</p>
             </div>
           </div>
