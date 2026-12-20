@@ -3,17 +3,18 @@
 @theme {
   --font-display: "Source Serif 4", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --color-paper: #fbfaf8;
-  --color-card: #ffffff;
-  --color-line: #e7e4df;
-  --color-ink: #1a1917;
-  --color-muted: #55524d;
-  --color-subtle: #8a867f;
-  --color-accent: #1f4fd1;
-  --color-accent-soft: #eef2fd;
+  --color-paper: #0c0d0f;
+  --color-card: #141619;
+  --color-line: #25282d;
+  --color-ink: #ededeb;
+  --color-muted: #a6a8ac;
+  --color-subtle: #74777d;
+  --color-accent: #82a0ff;
+  --color-accent-soft: #1b2340;
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }

@@ -114,14 +114,14 @@ export function Contact() {
           </div>
 
           <button type="submit" disabled={status === "sending"}
-            className="mt-5 w-full rounded-md bg-accent py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50">
+            className="mt-5 w-full rounded-md bg-accent py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90 disabled:opacity-50">
             {status === "sending" ? "Sending…" : "Send message"}
           </button>
 
           {status === "sent" && (
             <p className="mt-3 text-center text-sm text-accent">Thanks — your message is on its way. I'll reply soon.</p>
           )}
-          {status === "error" && <p className="mt-3 text-center text-sm text-red-600">{errorMessage}</p>}
+          {status === "error" && <p className="mt-3 text-center text-sm text-red-400">{errorMessage}</p>}
         </form>
       </div>
     </Section>

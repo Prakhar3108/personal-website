@@ -15,7 +15,7 @@ export function Hero() {
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <a
             href="#experience"
-            className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-90"
           >
             See my work
           </a>
